@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import HistoryPage from "./pages/HistoryPage";
+import CategoryPage from "./pages/CategoryPage";
 import { COLORS } from "./constants/colors";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
   const handleToggleSidebar = () => {
     setIsSidebarCollapsed(!isSidebarCollapsed);
   };
+  
 
   return (
     <div style={appStyle}>
@@ -33,6 +35,7 @@ function App() {
       />
       <main style={mainStyle}>
         {currentPage === "history" && <HistoryPage />}
+        {currentPage === "categories" && <CategoryPage />}
       </main>
     </div>
   );

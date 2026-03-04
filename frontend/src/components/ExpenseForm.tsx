@@ -1,13 +1,12 @@
 /**
  * Form component for adding/editing expenses
  */
-
+import { useEffect } from "react";
 import React from "react";
 import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
-
+import { fetchCategories } from "../services/api";
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
   onSubmit: (data: ExpenseFormData) => Promise<void>;
@@ -26,6 +25,18 @@ export function ExpenseForm({
       initialData,
       onSubmit,
     });
+    useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        const data = await fetchCategories();
+        setCategories(data);
+      } catch (err) {
+        console.error("Failed to load categories", err);
+      }
+    };
+
+  loadCategories();
+}, []);
 
   const formStyle: React.CSSProperties = {
     display: "flex",
@@ -38,11 +49,14 @@ export function ExpenseForm({
     gap: "0.5rem",
     marginTop: "0.5rem",
   };
-
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
-    value: category,
-    label: category,
+  const [categories, setCategories] = React.useState<
+    { id: number; name: string }[]
+  >([]);
+  const categoryOptions = categories.map((category) => ({
+    value: category.name,
+    label: category.name,
   }));
+ 
 
   return (
     <form onSubmit={handleSubmit} style={formStyle}>

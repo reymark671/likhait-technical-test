@@ -36,6 +36,10 @@ export interface TopCategory {
   total: number;
   count: number;
 }
+export interface Category {
+  id: number;
+  name: string;
+}
 
 export interface DayExpenses {
   day: number;
