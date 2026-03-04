@@ -56,6 +56,7 @@ export function ExpenseForm({
     value: category.name,
     label: category.name,
   }));
+  const today = new Date().toISOString().split("T")[0];
  
 
   return (
@@ -99,6 +100,7 @@ export function ExpenseForm({
         value={formData.date}
         onChange={(e) => handleChange("date", e.target.value)}
         error={errors.date}
+        max={today}
         fullWidth
         required
       />
